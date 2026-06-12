@@ -28,6 +28,8 @@ Single-file vanilla JS app, no framework:
 
 - `state` = `{ screen: 'dashboard' | 'edit', users: [{ name, salary, expenses: [{ label, amount }] }] }`
 - State is persisted to `localStorage` (key `household-split-state`) on every change.
+- First run (no localStorage) seeds `getDefaultState()`: "User 1"/"User 2" with
+  empty salary and one blank expense row each — no sample numbers.
 - `computeDerived()` recalculates everything from `state` on every render:
   income shares, fair shares (proportional to income), and a greedy debt
   settlement (who owes whom, minimal number of transactions).

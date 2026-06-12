@@ -4,24 +4,8 @@ function getDefaultState() {
   return {
     screen: 'dashboard',
     users: [
-      {
-        name: 'User 1',
-        salary: '2000',
-        expenses: [
-          { label: 'Rent', amount: '500' },
-          { label: 'Bills', amount: '200' },
-          { label: 'Food', amount: '300' },
-        ],
-      },
-      {
-        name: 'User 2',
-        salary: '1000',
-        expenses: [
-          { label: 'Internet', amount: '300' },
-          { label: 'School', amount: '600' },
-          { label: 'Food', amount: '100' },
-        ],
-      },
+      { name: 'User 1', salary: '', expenses: [{ label: '', amount: '' }] },
+      { name: 'User 2', salary: '', expenses: [{ label: '', amount: '' }] },
     ],
   };
 }
