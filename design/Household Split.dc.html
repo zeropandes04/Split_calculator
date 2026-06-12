@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  input { font-family: inherit; }
+  input::placeholder { color: #5a5a5a; }
+  input:focus { outline: none; }
+  .hs-scroll::-webkit-scrollbar { width: 0; height: 0; }
+</style>
+</helmet>
+
+<div style="min-height: 100vh; width: 100%; display: flex; align-items: center; justify-content: center; background: #cdcbc6; padding: 28px 16px; font-family: 'Inter Tight', -apple-system, 'Helvetica Neue', Arial, sans-serif;">
+
+  <div style="position: relative; width: 390px; height: 844px; background: #0d0d0d; border-radius: 46px; box-shadow: 0 1px 0 2px #050505, 0 0 0 9px #1c1c1c, 0 30px 60px -18px rgba(0,0,0,0.55); overflow: hidden; display: flex; flex-direction: column;">
+
+    <!-- status bar -->
+    <div style="flex: 0 0 auto; height: 50px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 28px 8px; color: #f4f4f4;">
+      <span style="font-size: 14px; font-weight: 600; letter-spacing: 0.2px;">9:41</span>
+      <span style="display: flex; align-items: center; gap: 6px;">
+        <span style="display: inline-block; width: 17px; height: 11px; border: 1.4px solid #f4f4f4; border-radius: 3px; opacity: 0.9;"></span>
+        <span style="display: inline-block; width: 4px; height: 10px; background: #f4f4f4; border-radius: 1px;"></span>
+        <span style="display: inline-block; width: 22px; height: 11px; border: 1.4px solid rgba(244,244,244,0.5); border-radius: 3px; position: relative;">
+          <span style="position: absolute; inset: 1.5px; right: 6px; background: #f4f4f4; border-radius: 1px;"></span>
+        </span>
+      </span>
+    </div>
+
+    <!-- content -->
+    <div class="hs-scroll" style="flex: 1 1 auto; overflow-y: auto; padding: 4px 18px 24px;">
+
+      <!-- ============ DASHBOARD ============ -->
+      <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 8px 2px 18px;">
+            <div>
+              <div style="color: #f4f4f4; font-size: 24px; font-weight: 700; letter-spacing: -0.4px; white-space: nowrap;">Household split</div>
+              <div style="color: #7c7c7c; font-size: 13px; font-weight: 500; margin-top: 2px;">Proportional to income</div>
+            </div>
+          </div>
+
+          <!-- stat cards -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.05); border-radius: 18px; padding: 16px;">
+              <div style="color: #8f8f8f; font-size: 12px; font-weight: 500; line-height: 1.25;">Household income</div>
+              <div style="color: #f4f4f4; font-size: 26px; font-weight: 700; letter-spacing: -0.6px; margin-top: 10px;">{{ incomeStr }}</div>
+            </div>
+            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.05); border-radius: 18px; padding: 16px;">
+              <div style="color: #8f8f8f; font-size: 12px; font-weight: 500; line-height: 1.25;">Shared expenses</div>
+              <div style="color: #f4f4f4; font-size: 26px; font-weight: 700; letter-spacing: -0.6px; margin-top: 10px;">{{ expensesStr }}</div>
+            </div>
+          </div>
+
+          <!-- per-user cards -->
+          <sc-for list="{{ userCards }}" as="card" hint-placeholder-count="2">
+            <div style="background: #161616; border: 1px solid rgba(255,255,255,0.05); border-radius: 20px; padding: 18px 18px 16px; margin-top: 14px;">
+              <input value="{{ card.name }}" onChange="{{ card.onName }}" style="width: 100%; background: transparent; border: none; color: #8a8a8a; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; padding: 0; margin-bottom: 12px;" />
+
+              <div style="background: rgba(255,255,255,0.035); border-radius: 14px; padding: 4px 14px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 13px 0;">
+                  <span style="color: #9a9a9a; font-size: 15px; font-weight: 500;">Income share</span>
+                  <span style="font-size: 13px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: {{ card.badgeBg }}; color: {{ card.badgeColor }};">{{ card.sharePct }}</span>
+                </div>
+              </div>
+
+              <div style="background: rgba(255,255,255,0.035); border-radius: 14px; padding: 4px 14px; margin-top: 10px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,0.07);">
+                  <span style="color: #f4f4f4; font-size: 15px; font-weight: 700;">Total spent</span>
+                  <span style="color: #f4f4f4; font-size: 15px; font-weight: 700;">{{ card.totalSpentStr }}</span>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 13px 0;">
+                  <span style="color: #9a9a9a; font-size: 15px; font-weight: 500;">Fair share of expenses</span>
+                  <span style="color: #f4f4f4; font-size: 15px; font-weight: 700;">{{ card.fairShareStr }}</span>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+
+          <!-- settlement banner -->
+          <sc-if value="{{ hasDebt }}" hint-placeholder-val="{{ true }}">
+            <div style="background: #f8e7dd; border: 1px solid #f0d2c4; border-radius: 18px; padding: 16px; margin-top: 16px;">
+              <div style="display: flex; align-items: center; gap: 9px; margin-bottom: 12px;">
+                <span style="font-size: 18px; line-height: 1; color: #9a4332;">⇄</span>
+                <span style="color: #7c2e1d; font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase;">Settle up</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <sc-for list="{{ debtItems }}" as="d" hint-placeholder-count="1">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                    <span style="color: #7c2e1d; font-size: 15px; font-weight: 600;">{{ d.heading }}</span>
+                    <span style="flex: 0 0 auto; color: #7c2e1d; font-size: 15px; font-weight: 700;">{{ d.amountStr }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ allSettled }}" hint-placeholder-val="{{ true }}">
+            <div style="background: #dff0e3; border: 1px solid #c4e2cd; border-radius: 18px; padding: 16px; margin-top: 16px; display: flex; gap: 13px; align-items: center;">
+              <span style="flex: 0 0 auto; font-size: 18px; line-height: 1; color: #2f6e3f;">✓</span>
+              <div style="color: #2f6e3f; font-size: 15px; font-weight: 600;">Everyone paid their fair share.</div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- ============ INPUT ============ -->
+      <sc-if value="{{ isInput }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 2px 16px;">
+            <div>
+              <div style="color: #f4f4f4; font-size: 24px; font-weight: 700; letter-spacing: -0.4px;">Edit details</div>
+              <div style="color: #7c7c7c; font-size: 13px; font-weight: 500; margin-top: 2px;">Salary &amp; expenses per person</div>
+            </div>
+          </div>
+
+          <sc-for list="{{ userInputs }}" as="u" hint-placeholder-count="2">
+            <div style="background: #161616; border: 1px solid rgba(255,255,255,0.05); border-radius: 20px; padding: 16px; margin-bottom: 14px;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                <input value="{{ u.name }}" onChange="{{ u.onName }}" style="flex: 1 1 auto; min-width: 0; background: transparent; border: none; color: #f4f4f4; font-size: 15px; font-weight: 700; letter-spacing: 0.2px; padding: 0 0 4px;" />
+                <sc-if value="{{ u.canRemove }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ u.onRemoveUser }}" style="flex: 0 0 auto; height: 28px; padding: 0 12px; background: #222; border: 1px solid rgba(255,255,255,0.09); border-radius: 999px; color: #c98a7a; font-size: 12px; font-weight: 600; cursor: pointer;">Remove</button>
+                </sc-if>
+              </div>
+
+              <div style="margin-bottom: 16px;">
+                <div style="color: #8f8f8f; font-size: 12px; font-weight: 500; margin-bottom: 7px;">Monthly income</div>
+                <div style="display: flex; align-items: center; background: #222; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 0 13px; height: 46px;">
+                  <span style="color: #8f8f8f; font-size: 16px; font-weight: 600; margin-right: 6px;">€</span>
+                  <input type="text" inputmode="decimal" value="{{ u.salary }}" onChange="{{ u.onSalary }}" placeholder="0" style="flex: 1; background: transparent; border: none; color: #f4f4f4; font-size: 16px; font-weight: 600;" />
+                </div>
+              </div>
+
+              <div style="color: #8f8f8f; font-size: 12px; font-weight: 500; margin-bottom: 8px;">Expenses paid</div>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <sc-for list="{{ u.expenses }}" as="exp" hint-placeholder-count="3">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <input value="{{ exp.label }}" onChange="{{ exp.onLabel }}" placeholder="Label" style="flex: 1 1 auto; min-width: 0; background: #222; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; height: 44px; padding: 0 13px; color: #f4f4f4; font-size: 15px; font-weight: 500;" />
+                    <div style="flex: 0 0 100px; display: flex; align-items: center; background: #222; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; height: 44px; padding: 0 11px;">
+                      <span style="color: #8f8f8f; font-size: 15px; font-weight: 600; margin-right: 4px;">€</span>
+                      <input type="text" inputmode="decimal" value="{{ exp.amount }}" onChange="{{ exp.onAmount }}" placeholder="0" style="flex: 1; min-width: 0; background: transparent; border: none; color: #f4f4f4; font-size: 15px; font-weight: 600;" />
+                    </div>
+                    <button onClick="{{ exp.onRemove }}" style="flex: 0 0 auto; width: 30px; height: 44px; background: transparent; border: none; color: #6f6f6f; font-size: 22px; line-height: 1; cursor: pointer; padding: 0;">×</button>
+                  </div>
+                </sc-for>
+              </div>
+
+              <button onClick="{{ u.onAdd }}" style="margin-top: 12px; width: 100%; background: #222; border: 1px dashed rgba(255,255,255,0.16); border-radius: 12px; height: 44px; color: #bdbdbd; font-size: 14px; font-weight: 600; cursor: pointer;">+ Add expense</button>
+            </div>
+          </sc-for>
+
+          <button onClick="{{ onAddUser }}" style="width: 100%; background: transparent; border: 1px dashed rgba(255,255,255,0.16); border-radius: 12px; height: 46px; color: #9a9a9a; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 4px;">+ Add person</button>
+        </div>
+      </sc-if>
+
+    </div>
+
+    <!-- tab bar -->
+    <div style="flex: 0 0 auto; display: flex; border-top: 1px solid rgba(255,255,255,0.07); background: #111; padding: 10px 0 26px;">
+      <button onClick="{{ goDashboard }}" style="flex: 1; background: transparent; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 4px 0;">
+        <span style="display: block; width: 18px; height: 18px; border-radius: 4px; border: 2px solid {{ dashColor }};"></span>
+        <span style="font-size: 11px; font-weight: 600; color: {{ dashColor }};">Summary</span>
+      </button>
+      <button onClick="{{ goInput }}" style="flex: 1; background: transparent; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 4px 0;">
+        <span style="display: block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid {{ editColor }};"></span>
+        <span style="font-size: 11px; font-weight: 600; color: {{ editColor }};">Edit</span>
+      </button>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 430, &quot;height&quot;: 904}}">
+class Component extends DCLogic {
+  state = {
+    screen: 'dashboard',
+    users: [
+      { name: 'User 1', salary: '2000', expenses: [
+        { label: 'Rent', amount: '500' },
+        { label: 'Bills', amount: '200' },
+        { label: 'Food', amount: '300' },
+      ] },
+      { name: 'User 2', salary: '1000', expenses: [
+        { label: 'Internet', amount: '300' },
+        { label: 'School', amount: '600' },
+        { label: 'Food', amount: '100' },
+      ] },
+    ],
+  };
+
+  _update(fn) {
+    const users = this.state.users.map(u => ({ ...u, expenses: u.expenses.map(e => ({ ...e })) }));
+    fn(users);
+    this.setState({ users });
+  }
+
+  renderVals() {
+    const num = v => { const n = parseFloat(v); return isNaN(n) ? 0 : n; };
+    const fmt = n => (n < 0 ? '-' : '') + '€' + Math.abs(Math.round(n)).toLocaleString('en-US');
+
+    const users = this.state.users;
+    const totalIncome = users.reduce((s, u) => s + num(u.salary), 0);
+    const userSpent = users.map(u => u.expenses.reduce((s, e) => s + num(e.amount), 0));
+    const totalExpenses = userSpent.reduce((a, b) => a + b, 0);
+    const surplus = totalIncome - totalExpenses;
+
+    const badges = [
+      { bg: '#d8e7f7', color: '#2c5c9c' },
+      { bg: '#d6efe0', color: '#2f7d54' },
+    ];
+
+    const shares = users.map(u => (totalIncome > 0 ? num(u.salary) / totalIncome : 0));
+    const fair = shares.map(s => s * totalExpenses);
+
+    const userCards = users.map((u, i) => ({
+      name: u.name,
+      onName: e => this._update(us => { us[i].name = e.target.value; }),
+      salaryStr: fmt(num(u.salary)),
+      expenses: u.expenses.map(e => ({ label: (e.label || '').trim() || 'Expense', amountStr: fmt(num(e.amount)) })),
+      totalSpentStr: fmt(userSpent[i]),
+      sharePct: (shares[i] * 100).toFixed(1) + '%',
+      fairShareStr: fmt(fair[i]),
+      badgeBg: badges[i % 2].bg,
+      badgeColor: badges[i % 2].color,
+    }));
+
+    // settlement (two users): underpayer owes overpayer
+    // net = spent - fair. negative => underpaid (owes), positive => overpaid (is owed)
+    const debtItems = [];
+    if (totalExpenses > 0) {
+      const debtors = users.map((u, i) => ({ name: u.name, amt: fair[i] - userSpent[i] }))
+        .filter(d => d.amt > 0.5).sort((a, b) => b.amt - a.amt);
+      const creditors = users.map((u, i) => ({ name: u.name, amt: userSpent[i] - fair[i] }))
+        .filter(c => c.amt > 0.5).sort((a, b) => b.amt - a.amt);
+      let di = 0, ci = 0;
+      while (di < debtors.length && ci < creditors.length) {
+        const pay = Math.min(debtors[di].amt, creditors[ci].amt);
+        debtItems.push({ heading: debtors[di].name + ' owes ' + creditors[ci].name, amountStr: fmt(pay) });
+        debtors[di].amt -= pay; creditors[ci].amt -= pay;
+        if (debtors[di].amt < 0.5) di++;
+        if (creditors[ci].amt < 0.5) ci++;
+      }
+    }
+    const hasDebt = debtItems.length > 0;
+    const allSettled = !hasDebt && totalExpenses > 0;
+
+    const userInputs = users.map((u, i) => ({
+      name: u.name,
+      salary: u.salary,
+      onName: e => this._update(us => { us[i].name = e.target.value; }),
+      onSalary: e => this._update(us => { us[i].salary = e.target.value; }),
+      expenses: u.expenses.map((e, j) => ({
+        label: e.label,
+        amount: e.amount,
+        onLabel: ev => this._update(us => { us[i].expenses[j].label = ev.target.value; }),
+        onAmount: ev => this._update(us => { us[i].expenses[j].amount = ev.target.value; }),
+        onRemove: () => this._update(us => { us[i].expenses.splice(j, 1); }),
+      })),
+      onAdd: () => this._update(us => { us[i].expenses.push({ label: '', amount: '' }); }),
+      canRemove: users.length > 2,
+      onRemoveUser: () => { if (this.state.users.length > 2) this._update(us => { us.splice(i, 1); }); },
+    }));
+
+    const isDashboard = this.state.screen === 'dashboard';
+
+    return {
+      isDashboard,
+      isInput: !isDashboard,
+      incomeStr: fmt(totalIncome),
+      expensesStr: fmt(totalExpenses),
+      surplusStr: fmt(surplus),
+      surplusColor: surplus >= 0 ? '#6cc24a' : '#e0654f',
+      userCards,
+      hasDebt,
+      allSettled,
+      debtItems,
+      userInputs,
+      onAddUser: () => this._update(us => { us.push({ name: 'User ' + (us.length + 1), salary: '', expenses: [{ label: '', amount: '' }] }); }),
+      goDashboard: () => this.setState({ screen: 'dashboard' }),
+      goInput: () => this.setState({ screen: 'input' }),
+      dashColor: isDashboard ? '#f4f4f4' : '#6a6a6a',
+      editColor: !isDashboard ? '#f4f4f4' : '#6a6a6a',
+    };
+  }
+}
+</script>
+</body>
+</html>
